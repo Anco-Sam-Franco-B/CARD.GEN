@@ -1,0 +1,34 @@
+{
+  "name": "card-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "main": "server.js",
+  "scripts": {
+    "dev": "concurrently -n backend,frontend -c blue,green \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "dev:backend": "npm run dev -w backend",
+    "dev:frontend": "npm run dev -w frontend",
+    "build": "npm run build -w frontend",
+    "start": "cross-env NODE_ENV=production nodemon backend/src/server.js",
+    "test": "npm run test -w backend && npm run test -w frontend",
+    "test:backend": "npm run test -w backend",
+    "test:frontend": "npm run test -w frontend",
+    "db:migrate": "npm run db:migrate -w backend",
+    "db:seed": "npm run db:seed -w backend",
+    "db:reset": "npm run db:migrate -w backend && npm run db:seed -w backend",
+    "migrate": "npm run db:migrate -w backend",
+    "seed": "npm run db:seed -w backend"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.5",
+    "cross-env": "^10.1.0",
+    "tailwindcss": "^3.4.19"
+  }
+}
